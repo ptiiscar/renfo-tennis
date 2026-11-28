@@ -1,3 +1,5 @@
 .claude/
+.venv/
+videos/
 Thumbs.db
 desktop.ini
