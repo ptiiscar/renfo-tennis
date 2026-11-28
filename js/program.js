@@ -185,6 +185,39 @@ const PROGRAM = {
   }
 };
 
+/*
+ * Vidéo de démonstration par défaut de chaque exercice (bouton « Voir la vidéo »).
+ * Choisies d'après leur titre ; remplaçables dans l'appli par un lien perso (✎).
+ */
+const REF_VIDEOS = {
+  TRAPBAR_DL: "dfYIApfWS5o",
+  BULGARIAN_SPLIT_SQUAT: "-IpkZv8tZYM",
+  LATERAL_LUNGE: "eP-4bV7QHyE",
+  LANDMINE_PRESS: "qofz4WVKrUQ",
+  PALLOF_PRESS: "SY5lRzBPtM4",
+  BACK_EXTENSION: "yj1y02fSkNQ",
+  ER_90_90: "vvkPr6kQ3Qg",
+  PRONE_YT: "F2HZmu9KyyU",
+  DB_ROW: "fURsHPHgssI",
+  COPENHAGEN_PLANK: "gsWpUFyVRyM",
+  LANDMINE_ROTATION: "ZSkBWzDfB5U",
+  SIDELYING_ER: "RyCYh7EUyMk",
+  CONTRAST_TRAPBAR_CMJ: "Ko0JQZilQIQ",
+  LATERAL_BOUND: "Biqvx8sMuvs",
+  BAND_DECEL: "jCoft2v1BGA",
+  MB_SIDE_THROW_OPEN: "7cDwKOWJRPY",
+  MB_ROTATIONAL_SLAM: "-VseH2SJfjg",
+  MB_OVERHEAD_THROW: "z1JiHB8a4PY",
+  ER_PLYO_PRONE: "JogZRbIxrlQ",
+  BOX_JUMP: "IV6mD_fya3Q",
+  PRO_AGILITY_5105: "9TiLF0n6n-M",
+  MB_SIDE_THROW_CLOSED: "o9BC7lgN1bo",
+  LANDMINE_ROT_PRESS: "sWmfv0elMPA"
+};
+Object.keys(REF_VIDEOS).forEach((id) => {
+  if (PROGRAM.catalog[id]) PROGRAM.catalog[id].ref = "https://www.youtube.com/watch?v=" + REF_VIDEOS[id];
+});
+
 const ZONES = {
   jambes: "Jambes",
   ceinture_abdominale: "Ceinture abdominale",

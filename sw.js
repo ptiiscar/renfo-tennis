@@ -5,7 +5,7 @@
  * la nouvelle version s'affiche à l'ouverture suivante.
  * Pense à changer VERSION à chaque mise en ligne.
  */
-const VERSION = "renfo-v2";
+const VERSION = "renfo-v3";
 const ASSETS = [
   "./",
   "index.html",
@@ -20,7 +20,12 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // cache: "reload" : on ignore le cache HTTP du navigateur pour récupérer les fichiers à jour
+  event.waitUntil(
+    caches.open(VERSION)
+      .then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (event) => {
@@ -37,7 +42,8 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.open(VERSION).then((cache) =>
       cache.match(req, { ignoreSearch: true }).then((cached) => {
-        const network = fetch(req)
+        // Mise à jour en arrière-plan, en revalidant auprès du serveur
+        const network = fetch(new Request(req.url, { cache: "no-cache" }))
           .then((res) => {
             if (res && res.ok) cache.put(req, res.clone());
             return res;

@@ -53,7 +53,7 @@ L'iPhone doit charger l'appli depuis une adresse **https**. Le plus simple et gr
 
 - **Données** : tout est stocké sur le téléphone (rien sur un serveur). Supprimer l'icône de l'écran d'accueil efface l'historique. Fais un **export** de temps en temps (Réglages → Exporter → Enregistrer dans Fichiers / iCloud Drive). L'import fusionne sans créer de doublons.
 - **Chrono de repos** : il est basé sur l'heure, donc il reste juste même si tu changes d'appli. En revanche, iOS ne laisse pas une appli web sonner quand elle est en arrière-plan ou écran verrouillé : l'option « Garder l'écran allumé » est là pour ça. Le bip peut être coupé si l'iPhone est en mode silencieux.
-- **Vidéos** : le bouton ouvre une recherche YouTube sur le mouvement. Touche ✎ pour enregistrer ton propre lien (une vidéo précise, un reel Instagram…).
+- **Vidéos** : le bouton ouvre une vidéo de démonstration choisie pour chaque exercice (liste `REF_VIDEOS` dans `js/program.js`). Touche ✎ pour la remplacer par ton propre lien (une autre vidéo, un reel Instagram…) ou chercher d'autres vidéos sur YouTube.
 - **Suggestion de charge** :
   - Force (trap bar, squat bulgare, landmine…) : quand toutes les séries atteignent le haut de la plage de reps, l'appli propose +5 kg (trap bar), +2 kg par haltère ou +2,5 kg, et repart au bas de la plage.
   - Coiffe des rotateurs (rotation externe, Y/T) : +1 rep par séance réussie jusqu'à 20, puis +0,5 kg.

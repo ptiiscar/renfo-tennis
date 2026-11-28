@@ -86,8 +86,13 @@ function releaseWakeLock() {
    Helpers d'affichage
    ========================================================= */
 
-function videoUrl(id, query) {
-  return state.videos[id] || "https://www.youtube.com/results?search_query=" + encodeURIComponent(query || id);
+function searchUrl(query) {
+  return "https://www.youtube.com/results?search_query=" + encodeURIComponent(query);
+}
+
+/** Lien perso s'il existe, sinon la vidéo par défaut, sinon une recherche YouTube. */
+function videoUrl(id, query, ref) {
+  return state.videos[id] || ref || searchUrl(query || id);
 }
 
 function zoneTag(zone) {
@@ -406,7 +411,7 @@ function viewSettings() {
 
     <h2 class="section">Vidéos</h2>
     <div class="card">
-      <p class="small muted">Par défaut, « Voir la vidéo » ouvre une recherche YouTube. Sur l'écran d'un exercice, touche ✎ pour enregistrer ton propre lien.</p>
+      <p class="small muted">Par défaut, « Voir la vidéo » ouvre une vidéo de démonstration choisie pour chaque exercice. Sur l'écran d'un exercice, touche ✎ pour la remplacer par ton propre lien ou chercher d'autres vidéos.</p>
       <p class="small">${nVideos} lien${nVideos > 1 ? "s" : ""} perso enregistré${nVideos > 1 ? "s" : ""}.</p>
       ${nVideos ? `<button class="btn ghost small" data-action="videos-reset">Effacer les liens perso</button>` : ""}
     </div>
@@ -539,9 +544,10 @@ function phaseExercise(a, s) {
         <input type="url" id="video-input" placeholder="Colle un lien (YouTube, Instagram…)" value="${esc(state.videos[e.id] || "")}">
         <div class="row">
           <button class="btn primary small grow" data-action="video-save" data-id="${e.id}">Enregistrer</button>
-          ${state.videos[e.id] ? `<button class="btn ghost small" data-action="video-reset" data-id="${e.id}">Remettre YouTube</button>` : ""}
+          ${state.videos[e.id] ? `<button class="btn ghost small" data-action="video-reset" data-id="${e.id}">Vidéo par défaut</button>` : ""}
           <button class="btn ghost small" data-action="video-cancel">Annuler</button>
         </div>
+        <a class="small accent-text" href="${esc(searchUrl(ex.video || ex.name))}" target="_blank" rel="noopener">Chercher d'autres vidéos sur YouTube ›</a>
       </div>` : "";
 
   return `<div class="phase exercise">
@@ -553,7 +559,7 @@ function phaseExercise(a, s) {
       </div>
 
       <div class="row video-row">
-        <a class="btn video grow" href="${esc(videoUrl(e.id, ex.video))}" target="_blank" rel="noopener">▶ Voir la vidéo${state.videos[e.id] ? "" : " (YouTube)"}</a>
+        <a class="btn video grow" href="${esc(videoUrl(e.id, ex.video, ex.ref))}" target="_blank" rel="noopener">▶ Voir la vidéo${state.videos[e.id] ? " (mon lien)" : ""}</a>
         <button class="icon-btn" data-action="video-edit" aria-label="Modifier le lien vidéo">✎</button>
       </div>
       ${editVideo}
