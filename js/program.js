@@ -13,6 +13,13 @@
  *       speed           -> explosivité : pas de progression de charge automatique
  *  - suggest_from: reprendre la charge d'un autre exercice si aucune donnée
  *
+ * Écarts volontaires par rapport au document (orientés performance) :
+ *  - A1 : développé landmine avancé en 4e (poly-articulaire avant le gainage)
+ *  - A2 : rowing haltère avancé en 3e (même logique)
+ *  - B2 : sprint 5-10-5 avancé en 2e (effort le plus exigeant, à faire frais)
+ *  - B1/B2 : repos 120 s sur lateral bounds et freinage, 90 s sur les lancers
+ *  - Transition entre deux exercices : le plus long des deux repos (voir app.js)
+ *
  * Pour ajouter une séance plus tard : ajouter une entrée dans `sessions`
  * (et dans `schedule` si elle fait partie du cycle), puis les exercices
  * manquants dans `catalog`.
@@ -70,37 +77,37 @@ const PROGRAM = {
       { order: 1, id: "TRAPBAR_DL", sets: 4, reps_min: 5, reps_max: 5, unit: "reps", rest_s: 180, intensity: "RIR 2" },
       { order: 2, id: "BULGARIAN_SPLIT_SQUAT", sets: 3, reps_min: 6, reps_max: 8, unit: "reps_per_side", rest_s: 120, intensity: "RIR 2" },
       { order: 3, id: "LATERAL_LUNGE", sets: 3, reps_min: 6, reps_max: 6, unit: "reps_per_side", rest_s: 90, intensity: "RIR 2-3" },
-      { order: 4, id: "PALLOF_PRESS", sets: 3, reps_min: 10, reps_max: 10, unit: "reps_per_side", rest_s: 60, intensity: "Charge modérée" },
-      { order: 5, id: "BACK_EXTENSION", sets: 3, reps_min: 12, reps_max: 12, unit: "reps", rest_s: 60, intensity: "RIR 2" },
-      { order: 6, id: "LANDMINE_PRESS", sets: 3, reps_min: 8, reps_max: 8, unit: "reps_per_arm", rest_s: 90, intensity: "RIR 2" },
+      { order: 4, id: "LANDMINE_PRESS", sets: 3, reps_min: 8, reps_max: 8, unit: "reps_per_arm", rest_s: 90, intensity: "RIR 2" },
+      { order: 5, id: "PALLOF_PRESS", sets: 3, reps_min: 10, reps_max: 10, unit: "reps_per_side", rest_s: 60, intensity: "Charge modérée" },
+      { order: 6, id: "BACK_EXTENSION", sets: 3, reps_min: 12, reps_max: 12, unit: "reps", rest_s: 60, intensity: "RIR 2" },
       { order: 7, id: "ER_90_90", sets: 3, reps_min: 15, reps_max: 15, unit: "reps_per_arm", rest_s: 45, intensity: "Légère" },
       { order: 8, id: "PRONE_YT", sets: 2, reps_min: 10, reps_max: 10, unit: "reps", rest_s: 45, intensity: "0 à 2 kg", note: "10 Y puis 10 T" }
     ]},
     { id: "A2", type: "force", title: "Force", week: 2, day: 1, warmup: "WARMUP_A", cooldown: "COOLDOWN", estimated_minutes: 85, exercises: [
       { order: 1, id: "TRAPBAR_DL", sets: 4, reps_min: 5, reps_max: 5, unit: "reps", rest_s: 180, intensity: "RIR 2" },
       { order: 2, id: "BULGARIAN_SPLIT_SQUAT", sets: 3, reps_min: 6, reps_max: 8, unit: "reps_per_side", rest_s: 120, intensity: "RIR 2" },
-      { order: 3, id: "COPENHAGEN_PLANK", sets: 3, reps_min: 25, reps_max: 25, unit: "seconds_per_side", rest_s: 60, intensity: "Poids du corps" },
-      { order: 4, id: "LANDMINE_ROTATION", sets: 3, reps_min: 8, reps_max: 8, unit: "reps_per_side", rest_s: 60, intensity: "Charge modérée" },
-      { order: 5, id: "BACK_EXTENSION", sets: 3, reps_min: 12, reps_max: 12, unit: "reps", rest_s: 60, intensity: "RIR 2" },
-      { order: 6, id: "DB_ROW", sets: 3, reps_min: 8, reps_max: 10, unit: "reps_per_arm", rest_s: 90, intensity: "RIR 2" },
+      { order: 3, id: "DB_ROW", sets: 3, reps_min: 8, reps_max: 10, unit: "reps_per_arm", rest_s: 90, intensity: "RIR 2" },
+      { order: 4, id: "COPENHAGEN_PLANK", sets: 3, reps_min: 25, reps_max: 25, unit: "seconds_per_side", rest_s: 60, intensity: "Poids du corps" },
+      { order: 5, id: "LANDMINE_ROTATION", sets: 3, reps_min: 8, reps_max: 8, unit: "reps_per_side", rest_s: 60, intensity: "Charge modérée" },
+      { order: 6, id: "BACK_EXTENSION", sets: 3, reps_min: 12, reps_max: 12, unit: "reps", rest_s: 60, intensity: "RIR 2" },
       { order: 7, id: "ER_90_90", sets: 3, reps_min: 15, reps_max: 15, unit: "reps_per_arm", rest_s: 45, intensity: "Légère" },
       { order: 8, id: "SIDELYING_ER", sets: 3, reps_min: 12, reps_max: 12, unit: "reps_per_arm", rest_s: 45, intensity: "1 à 3 kg" }
     ]},
-    { id: "B1", type: "explosivite", title: "Explosivité", week: 1, day: 2, warmup: "WARMUP_B", cooldown: "COOLDOWN", estimated_minutes: 80, exercises: [
+    { id: "B1", type: "explosivite", title: "Explosivité", week: 1, day: 2, warmup: "WARMUP_B", cooldown: "COOLDOWN", estimated_minutes: 88, exercises: [
       { order: 1, id: "CONTRAST_TRAPBAR_CMJ", sets: 3, reps_min: 3, reps_max: 3, unit: "reps", rest_s: 180, intra_rest_s: 60, intensity: "Deadlift à ~80 %, sauts à vitesse max", note: "Chaque série : 3 trap bar deadlifts, 60 s de pause, puis 3 countermovement jumps" },
-      { order: 2, id: "LATERAL_BOUND", sets: 4, reps_min: 4, reps_max: 4, unit: "reps_per_side", rest_s: 90, intensity: "Vitesse max" },
-      { order: 3, id: "BAND_DECEL", sets: 4, reps_min: 3, reps_max: 3, unit: "reps_per_side", rest_s: 90, intensity: "Vitesse max" },
-      { order: 4, id: "MB_SIDE_THROW_OPEN", sets: 3, reps_min: 6, reps_max: 6, unit: "reps_per_side", rest_s: 60, intensity: "Ballon de 3 à 5 kg, vitesse max" },
-      { order: 5, id: "MB_ROTATIONAL_SLAM", sets: 3, reps_min: 6, reps_max: 6, unit: "reps_per_side", rest_s: 60, intensity: "Ballon de 2 à 4 kg, vitesse max" },
-      { order: 6, id: "MB_OVERHEAD_THROW", sets: 3, reps_min: 6, reps_max: 6, unit: "reps", rest_s: 60, intensity: "Ballon de 2 à 4 kg, vitesse max" },
+      { order: 2, id: "LATERAL_BOUND", sets: 4, reps_min: 4, reps_max: 4, unit: "reps_per_side", rest_s: 120, intensity: "Vitesse max" },
+      { order: 3, id: "BAND_DECEL", sets: 4, reps_min: 3, reps_max: 3, unit: "reps_per_side", rest_s: 120, intensity: "Vitesse max" },
+      { order: 4, id: "MB_SIDE_THROW_OPEN", sets: 3, reps_min: 6, reps_max: 6, unit: "reps_per_side", rest_s: 90, intensity: "Ballon de 3 à 5 kg, vitesse max" },
+      { order: 5, id: "MB_ROTATIONAL_SLAM", sets: 3, reps_min: 6, reps_max: 6, unit: "reps_per_side", rest_s: 90, intensity: "Ballon de 2 à 4 kg, vitesse max" },
+      { order: 6, id: "MB_OVERHEAD_THROW", sets: 3, reps_min: 6, reps_max: 6, unit: "reps", rest_s: 90, intensity: "Ballon de 2 à 4 kg, vitesse max" },
       { order: 7, id: "ER_PLYO_PRONE", sets: 3, reps_min: 20, reps_max: 20, unit: "seconds_per_arm", rest_s: 60, intensity: "Balle de 0,5 à 1 kg" }
     ]},
-    { id: "B2", type: "explosivite", title: "Explosivité", week: 2, day: 2, warmup: "WARMUP_B", cooldown: "COOLDOWN", estimated_minutes: 80, exercises: [
+    { id: "B2", type: "explosivite", title: "Explosivité", week: 2, day: 2, warmup: "WARMUP_B", cooldown: "COOLDOWN", estimated_minutes: 86, exercises: [
       { order: 1, id: "BOX_JUMP", sets: 4, reps_min: 4, reps_max: 4, unit: "reps", rest_s: 90, intensity: "Vitesse max" },
-      { order: 2, id: "LATERAL_BOUND", sets: 4, reps_min: 4, reps_max: 4, unit: "reps_per_side", rest_s: 90, intensity: "Vitesse max" },
-      { order: 3, id: "BAND_DECEL", sets: 4, reps_min: 3, reps_max: 3, unit: "reps_per_side", rest_s: 90, intensity: "Vitesse max" },
-      { order: 4, id: "PRO_AGILITY_5105", sets: 4, reps_min: 1, reps_max: 1, unit: "reps", rest_s: 120, intensity: "Vitesse max" },
-      { order: 5, id: "MB_SIDE_THROW_CLOSED", sets: 3, reps_min: 6, reps_max: 6, unit: "reps_per_side", rest_s: 60, intensity: "Ballon de 3 à 5 kg, vitesse max" },
+      { order: 2, id: "PRO_AGILITY_5105", sets: 4, reps_min: 1, reps_max: 1, unit: "reps", rest_s: 120, intensity: "Vitesse max" },
+      { order: 3, id: "LATERAL_BOUND", sets: 4, reps_min: 4, reps_max: 4, unit: "reps_per_side", rest_s: 120, intensity: "Vitesse max" },
+      { order: 4, id: "BAND_DECEL", sets: 4, reps_min: 3, reps_max: 3, unit: "reps_per_side", rest_s: 120, intensity: "Vitesse max" },
+      { order: 5, id: "MB_SIDE_THROW_CLOSED", sets: 3, reps_min: 6, reps_max: 6, unit: "reps_per_side", rest_s: 90, intensity: "Ballon de 3 à 5 kg, vitesse max" },
       { order: 6, id: "LANDMINE_ROT_PRESS", sets: 3, reps_min: 5, reps_max: 5, unit: "reps_per_side", rest_s: 90, intensity: "Charge légère, vitesse max" },
       { order: 7, id: "ER_PLYO_PRONE", sets: 3, reps_min: 20, reps_max: 20, unit: "seconds_per_arm", rest_s: 60, intensity: "Balle de 0,5 à 1 kg" }
     ]}

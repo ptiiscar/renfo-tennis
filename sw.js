@@ -5,7 +5,7 @@
  * la nouvelle version s'affiche à l'ouverture suivante.
  * Pense à changer VERSION à chaque mise en ligne.
  */
-const VERSION = "renfo-v1";
+const VERSION = "renfo-v2";
 const ASSETS = [
   "./",
   "index.html",

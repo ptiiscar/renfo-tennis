@@ -909,7 +909,10 @@ const actions = {
       if (!e.sets[j].done && !e.sets[j].kgEdited) e.sets[j].kg = e.sets[si].kg;
     }
     const isLast = e.sets.every((x) => x.done);
-    const dur = e.presc.rest_s || 60;
+    let dur = e.presc.rest_s || 60;
+    // Transition : le plus long des deux repos, pour aborder l'exercice suivant récupéré
+    const nextEx = a.exercises[a.exIndex + 1];
+    if (isLast && nextEx) dur = Math.max(dur, nextEx.presc.rest_s || 0);
     a.rest = { endsAt: Date.now() + dur * 1000, duration: dur, exIndex: a.exIndex, setIndex: si, last: isLast };
     state.restNotified = false;
     state.lastTickSec = null;

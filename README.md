@@ -62,6 +62,15 @@ L'iPhone doit charger l'appli depuis une adresse **https**. Le plus simple et gr
   - Ressenti « Dur » sur un exercice : pas de hausse proposée la fois suivante.
   - Les incréments se règlent dans `js/program.js` (`progression`).
 
+## Écarts par rapport au document du programme
+
+Ajustements orientés performance (exercices, séries et reps inchangés) :
+- A1 : développé landmine en 4e position, avant le Pallof et les lombaires.
+- A2 : rowing haltère en 3e position.
+- B2 : sprint 5-10-5 en 2e position, juste après les box jumps.
+- B1 / B2 : 120 s de repos sur les lateral bounds et le freinage, 90 s sur les lancers de médecine-ball.
+- Entre deux exercices, le repos est le plus long des deux (celui de l'exercice fini ou celui du suivant).
+
 ## Ajouter une séance
 
 Dans `js/program.js` :
