@@ -16,8 +16,10 @@
  * Écarts volontaires par rapport au document (orientés performance) :
  *  - A1 : développé landmine avancé en 4e (poly-articulaire avant le gainage)
  *  - A2 : rowing haltère avancé en 3e (même logique)
- *  - B2 : sprint 5-10-5 avancé en 2e (effort le plus exigeant, à faire frais)
- *  - B1/B2 : repos 120 s sur lateral bounds et freinage, 90 s sur les lancers
+ *  - B2 : pas chassés réactifs (qui remplacent le sprint 5-10-5, faute de place)
+ *         avancés en 2e : effort de vitesse le plus exigeant, à faire frais
+ *  - B1/B2 : repos 120 s sur lateral bounds, freinage et pas chassés réactifs,
+ *            90 s sur les lancers
  *  - Transition entre deux exercices : le plus long des deux repos (voir app.js)
  *
  * Pour ajouter une séance plus tard : ajouter une entrée dans `sessions`
@@ -60,10 +62,10 @@ const PROGRAM = {
       { order: 2, id: "WU_WGS", name: "World's greatest stretch", volume: "5 reps/côté", cue: "Lent et contrôlé", video: "world's greatest stretch" },
       { order: 3, id: "WU_BAND_ER", name: "Rotation externe à l'élastique, coude au corps", volume: "15 reps/bras", cue: "Élastique léger", video: "band external rotation elbow at side" },
       { order: 4, id: "WU_SQUAT_BW", name: "Squat au poids du corps", volume: "10 reps", cue: "Amplitude complète" },
-      { order: 5, id: "WU_SKIPS", name: "Skips et pas chassés", volume: "2 x 15 m chacun", cue: "Relâché, sur l'avant du pied" },
-      { order: 6, id: "WU_POGO", name: "Petits sauts sur place (pogo)", volume: "2 x 10 reps", cue: "Contact au sol court", video: "pogo jumps" },
+      { order: 5, id: "WU_SKIPS_PLACE", name: "Skips et montées de genoux sur place", volume: "2 x 20 appuis", cue: "Relâché, sur l'avant du pied", video: "high knees in place drill" },
+      { order: 6, id: "WU_POGO", name: "Petits sauts sur place (pogo)", volume: "2 x 10 reps", cue: "Chevilles toniques, contact au sol court", video: "pogo jumps" },
       { order: 7, id: "WU_MB_LIGHT", name: "Lancers de médecine-ball légers", volume: "5 reps/côté", cue: "50-70 % de l'effort maximal" },
-      { order: 8, id: "WU_SPRINT", name: "Sprints progressifs", volume: "2 x 10 m", cue: "Monter à 90 % de la vitesse" }
+      { order: 8, id: "WU_SHUFFLE", name: "Pas chassés progressifs sur 3 m", volume: "2 x 3 allers-retours", cue: "Monter de 70 à 90 % de la vitesse" }
     ]}
   },
   cooldown: { id: "COOLDOWN", minutes: 8, items: [
@@ -102,9 +104,9 @@ const PROGRAM = {
       { order: 6, id: "MB_OVERHEAD_THROW", sets: 3, reps_min: 6, reps_max: 6, unit: "reps", rest_s: 90, intensity: "Ballon de 2 à 4 kg, vitesse max" },
       { order: 7, id: "ER_PLYO_PRONE", sets: 3, reps_min: 20, reps_max: 20, unit: "seconds_per_arm", rest_s: 60, intensity: "Balle de 0,5 à 1 kg" }
     ]},
-    { id: "B2", type: "explosivite", title: "Explosivité", week: 2, day: 2, warmup: "WARMUP_B", cooldown: "COOLDOWN", estimated_minutes: 86, exercises: [
+    { id: "B2", type: "explosivite", title: "Explosivité", week: 2, day: 2, warmup: "WARMUP_B", cooldown: "COOLDOWN", estimated_minutes: 83, exercises: [
       { order: 1, id: "BOX_JUMP", sets: 4, reps_min: 4, reps_max: 4, unit: "reps", rest_s: 90, intensity: "Vitesse max" },
-      { order: 2, id: "PRO_AGILITY_5105", sets: 4, reps_min: 1, reps_max: 1, unit: "reps", rest_s: 120, intensity: "Vitesse max" },
+      { order: 2, id: "SHUFFLE_REACTIVE_3M", sets: 4, reps_min: 3, reps_max: 3, unit: "round_trips", rest_s: 120, intensity: "Vitesse max", note: "1 aller-retour = 2 changements de direction" },
       { order: 3, id: "LATERAL_BOUND", sets: 4, reps_min: 4, reps_max: 4, unit: "reps_per_side", rest_s: 120, intensity: "Vitesse max" },
       { order: 4, id: "BAND_DECEL", sets: 4, reps_min: 3, reps_max: 3, unit: "reps_per_side", rest_s: 120, intensity: "Vitesse max" },
       { order: 5, id: "MB_SIDE_THROW_CLOSED", sets: 3, reps_min: 6, reps_max: 6, unit: "reps_per_side", rest_s: 90, intensity: "Ballon de 3 à 5 kg, vitesse max" },
@@ -116,7 +118,7 @@ const PROGRAM = {
     BACK_EXTENSION: { name: "Extensions lombaires à 45°", zone: "ceinture_abdominale", equipment: "Banc à lombaires 45°", cue: "Serrer les fessiers, ne pas cambrer en haut",
       execution: "Descendre le buste en gardant le dos droit, remonter jusqu'à l'alignement jambes-buste",
       video: "45 degree back extension glute focus technique", metric: KG, progression: { type: "load", inc: 2.5 } },
-    BAND_DECEL: { name: "Freinage avec élastique", zone: "jambes", equipment: "Gros élastique fixé derrière soi", cue: "S'arrêter en 2 appuis maximum, centre de gravité bas",
+    BAND_DECEL: { name: "Freinage avec élastique", zone: "jambes", equipment: "Gros élastique fixé derrière soi, 5 m de libre", cue: "S'arrêter en 2 appuis maximum, centre de gravité bas",
       execution: "Sprinter 3 à 5 m en s'éloignant de l'ancrage, puis freiner net et se stabiliser. Alterner l'appui de freinage",
       video: "band resisted sprint deceleration drill", metric: null, progression: { type: "speed" } },
     BOX_JUMP: { name: "Box jump", zone: "jambes", equipment: "Box de 50 à 75 cm", cue: "Réception silencieuse, redescendre en marchant",
@@ -149,7 +151,7 @@ const PROGRAM = {
     LANDMINE_ROT_PRESS: { name: "Développé rotatif au landmine", zone: "epaules", equipment: "Barre dans un landmine", cue: "Pivoter le pied arrière et pousser en même temps",
       execution: "Barre à l'épaule, pivoter le pied arrière et pousser la barre de façon explosive",
       video: "landmine rotational press explosive", metric: KG, progression: { type: "speed" } },
-    LATERAL_BOUND: { name: "Lateral bounds", zone: "jambes", equipment: "Aucun", cue: "Tenir la réception 1 s sur une jambe",
+    LATERAL_BOUND: { name: "Lateral bounds", zone: "jambes", equipment: "Aucun, 3 m de côté", cue: "Tenir la réception 1 s sur une jambe",
       execution: "Sauter latéralement d'une jambe sur l'autre, tenir la réception 1 s",
       video: "lateral bounds stick landing", metric: null, progression: { type: "speed" } },
     LATERAL_LUNGE: { name: "Fente latérale", zone: "jambes", equipment: "Haltère ou kettlebell", cue: "Fesses en arrière, jambe opposée tendue",
@@ -170,12 +172,16 @@ const PROGRAM = {
     PALLOF_PRESS: { name: "Pallof press", zone: "ceinture_abdominale", equipment: "Poulie ou élastique", cue: "Bras tendus 2 s, le buste ne tourne pas",
       execution: "De profil à la poulie, pousser les mains devant la poitrine sans laisser le buste tourner",
       video: "pallof press cable", metric: KG, progression: { type: "load", inc: 2.5 } },
-    PRO_AGILITY_5105: { name: "Sprint 5-10-5 (pro agility)", zone: "jambes", equipment: "3 cônes espacés de 5 m", cue: "Toucher la ligne avec la main à chaque changement",
+    // Retiré du programme (pas assez de place pour courir) ; gardé pour afficher un éventuel ancien historique
+    PRO_AGILITY_5105: { retired: true, name: "Sprint 5-10-5 (pro agility)", zone: "jambes", equipment: "3 cônes espacés de 5 m", cue: "Toucher la ligne avec la main à chaque changement",
       execution: "5 m d'un côté, 10 m de l'autre, 5 m retour au centre",
       video: "5-10-5 pro agility drill", metric: { label: "Chrono", unit: "s", step: 0.1, lowerIsBetter: true, noPrefill: true }, progression: { type: "speed" } },
     PRONE_YT: { name: "Y et T allongé sur le ventre", zone: "epaules", equipment: "Banc incliné, petits haltères", cue: "Omoplates serrées vers le bas, pouces vers le haut",
       execution: "Allongé sur le ventre, lever les bras en Y puis en T",
       video: "prone Y T raise incline bench", metric: KG_LIGHT, progression: { type: "reps_then_load", target: 20, inc: 0.5 } },
+    SHUFFLE_REACTIVE_3M: { name: "Pas chassés réactifs sur 3 m", zone: "jambes", equipment: "2 cônes espacés de 3 m", cue: "Toucher le cône et freiner net à chaque changement",
+      execution: "En position basse, pas chassés d'un cône à l'autre, toucher le cône, freiner net et repartir. 1 aller-retour = 2 changements de direction",
+      video: "lateral shuffle cone touch drill", metric: { label: "Chrono", unit: "s", step: 0.1, lowerIsBetter: true, noPrefill: true }, progression: { type: "speed" } },
     SIDELYING_ER: { name: "Rotation externe allongé sur le côté", zone: "epaules", equipment: "Haltère de 1 à 3 kg, serviette", cue: "Serviette sous le coude, coude collé au corps",
       execution: "Allongé sur le côté, coude collé au corps, faire pivoter l'avant-bras vers le haut",
       video: "side lying external rotation dumbbell towel", metric: KG_LIGHT, progression: { type: "reps_then_load", target: 20, inc: 0.5 } },
@@ -211,6 +217,7 @@ const REF_VIDEOS = {
   ER_PLYO_PRONE: "JogZRbIxrlQ",
   BOX_JUMP: "IV6mD_fya3Q",
   PRO_AGILITY_5105: "9TiLF0n6n-M",
+  SHUFFLE_REACTIVE_3M: "6eco9dLjngM",
   MB_SIDE_THROW_CLOSED: "o9BC7lgN1bo",
   LANDMINE_ROT_PRESS: "sWmfv0elMPA"
 };
@@ -230,5 +237,6 @@ const UNITS = {
   reps_per_arm: { short: "reps/bras", field: "Reps/bras", seconds: false },
   seconds: { short: "s", field: "Secondes", seconds: true },
   seconds_per_side: { short: "s/côté", field: "Sec./côté", seconds: true },
-  seconds_per_arm: { short: "s/bras", field: "Sec./bras", seconds: true }
+  seconds_per_arm: { short: "s/bras", field: "Sec./bras", seconds: true },
+  round_trips: { short: "allers-retours", field: "Allers-retours", seconds: false }
 };

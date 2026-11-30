@@ -307,7 +307,8 @@ function feelingIcon(f) {
 
 function viewProgress() {
   const h = getHistory();
-  const ids = Object.keys(PROGRAM.catalog);
+  // Les exercices retirés du programme n'apparaissent que s'il reste des données
+  const ids = Object.keys(PROGRAM.catalog).filter((id) => !PROGRAM.catalog[id].retired || exerciseSeries(id, h).length);
   const withData = ids.filter((id) => exerciseSeries(id, h).length).sort((a, b) => getEx(a).name.localeCompare(getEx(b).name));
   const without = ids.filter((id) => withData.indexOf(id) < 0).sort((a, b) => getEx(a).name.localeCompare(getEx(b).name));
   if (!state.progressEx || !PROGRAM.catalog[state.progressEx]) {
